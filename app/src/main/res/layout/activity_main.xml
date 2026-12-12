@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#04060A">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- HUD Layer (collapsible for pure hologram immersion) -->
+    <FrameLayout
+        android:id="@+id/hudOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="14dp">
+
+        <!-- Top Telemetry Pill -->
+        <LinearLayout
+            android:id="@+id/telemetryBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:background="@drawable/bg_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp">
+
+            <View
+                android:id="@+id/trackingDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:background="@drawable/bg_status_dot" />
+
+            <TextView
+                android:id="@+id/telemetryText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="monospace"
+                android:text="TABLETOP 118° • SEARCHING"
+                android:textColor="#E2EEFF"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/btnCalibrate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_chip_active"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="Stage"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnFlip180"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_chip_idle"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="Flip"
+                android:textColor="#7FD8FF"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnHideHud"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_chip_idle"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="Hide"
+                android:textColor="#B8C8DF"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Ruler Optical Calibration Telemetry Strip (shown only when Ruler is active) -->
+        <TextView
+            android:id="@+id/rulerTelemetryBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginTop="42dp"
+            android:background="@drawable/bg_glass_pill"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="5dp"
+            android:text="EYE X:+0.0 Y:22.0 Z:28.0 cm • HINGE 118° • Z0 3.7 cm • 1.00× • 真离轴"
+            android:textColor="#7FFFD4"
+            android:textSize="10.5sp"
+            android:visibility="gone" />
+
+        <!-- Right-Edge Vertical Scale Slider -->
+        <com.pixelfold.holo3d.ui.VerticalScaleBar
+            android:id="@+id/scaleSlider"
+            android:layout_width="34dp"
+            android:layout_height="190dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="56dp"
+            android:layout_marginEnd="4dp" />
+
+        <!-- Calibration / Setup Panel ("Set the stage") -->
+        <LinearLayout
+            android:id="@+id/calibrationCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="48dp"
+            android:background="@drawable/bg_glass_card"
+            android:maxWidth="460dp"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setup_title"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/setupHintText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Fold 100°–135°, base centered on lower half. Drag horizontally to turn."
+                        android:textColor="#9DB2CE"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/eyeFinderLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="monospace"
+                        android:text="EYE: SEARCHING"
+                        android:textColor="#4CE0FF"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <com.pixelfold.holo3d.ui.EyeFinderView
+                    android:id="@+id/eyeFinderView"
+                    android:layout_width="82dp"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="10dp" />
+            </LinearLayout>
+
+            <!-- Hinge Angle Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/labelAngle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="FOLD ANGLE: 118°"
+                    android:textColor="#D9E8FF"
+                    android:textSize="11.5sp" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchManualAngle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Manual"
+                    android:textColor="#9DB2CE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekAngle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="105"
+                android:progress="43" />
+
+            <!-- IPD / Depth Calibration Row -->
+            <TextView
+                android:id="@+id/labelIpd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="IPD / DEPTH: 63 mm"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekIpd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="40"
+                android:progress="23" />
+
+            <!-- Camera Horizontal Offset -->
+            <TextView
+                android:id="@+id/labelEyeOffset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="CAM OFFSET X: 0 mm"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekEyeOffset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="160"
+                android:progress="80" />
+
+            <!-- Camera Vertical Offset -->
+            <TextView
+                android:id="@+id/labelEyeOffsetY"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="CAM OFFSET Y: -10 mm"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekEyeOffsetY"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="160"
+                android:progress="70" />
+
+            <!-- Dynamic Viewing-Angle Luminance Match -->
+            <TextView
+                android:id="@+id/labelHalfBalance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="monospace"
+                android:text="ANGLE MATCH: 1.15"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekHalfBalance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="120"
+                android:progress="23" />
+
+            <!-- Direct Upper/Lower Brightness Trim -->
+            <TextView
+                android:id="@+id/labelUpperLowerBias"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="UP/LOW TRIM: -10% (上屏压暗)"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekUpperLowerBias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="120"
+                android:progress="50" />
+
+            <!-- Dynamic Viewing-Angle Color Shift Compensation -->
+            <TextView
+                android:id="@+id/labelColorShift"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="ANGLE COLOR SHIFT: +0.35 (COOL)"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekColorShift"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="40"
+                android:progress="27" />
+
+            <!-- Auto Front-Facing Model Pitch Offset -->
+            <TextView
+                android:id="@+id/labelModelPitch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="MODEL PITCH: AUTO 正对"
+                android:textColor="#D9E8FF"
+                android:textSize="11.5sp" />
+
+            <SeekBar
+                android:id="@+id/seekModelPitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="90"
+                android:progress="45" />
+
+            <!-- Eye Tracking Reference Point -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="EYE TARGET"
+                    android:textColor="#D9E8FF"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/btnEyeMid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="Mid"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnEyeLeft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="Left"
+                    android:textColor="#B8C8DF"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnEyeRight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="Right"
+                    android:textColor="#B8C8DF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Projection Mode Comparison Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="PROJECTION"
+                    android:textColor="#D9E8FF"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/btnProjOffAxis"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="真离轴 1:1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnProjOrbit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="中心旋转"
+                    android:textColor="#B8C8DF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchInvertX"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Invert X"
+                    android:textColor="#9DB2CE"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/btnRecenter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="Recenter"
+                    android:textColor="#B8C8DF"
+                    android:textSize="11.5sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/btnSetupDone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="@string/setup_done"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bottom-Left Collapsible Models Toggle Pill -->
+        <TextView
+            android:id="@+id/btnModelMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:background="@drawable/bg_glass_pill"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="Models"
+            android:textColor="#E2EEFF"
+            android:textSize="12sp" />
+
+        <!-- Bottom Model & Stage Dock (collapsed by default to keep lower half uncluttered) -->
+        <HorizontalScrollView
+            android:id="@+id/bottomDock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="46dp"
+            android:background="@drawable/bg_glass_pill"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="6dp"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnModelCola"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Cola"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnModelDino"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Dino"
+                    android:textColor="#B8C8DF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnModelDroid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Droid"
+                    android:textColor="#B8C8DF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnModelCore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Core"
+                    android:textColor="#B8C8DF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnModelPillar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Pillar"
+                    android:textColor="#B8C8DF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnModelRuler"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Ruler"
+                    android:textColor="#7FFFD4"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:id="@+id/savedModelsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/btnSketchfab"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="Sketchfab"
+                    android:textColor="#7FD8FF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnLoadObj"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="+ 3D"
+                    android:textColor="#7FD8FF"
+                    android:textSize="12sp" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="18dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="#33FFFFFF" />
+
+                <TextView
+                    android:id="@+id/btnToggleGrid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="Grid"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnToggleSpin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_idle"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="Spin"
+                    android:textColor="#B8C8DF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnToggleFace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="正对"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnToggleProjection"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="真离轴"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnToggleShadow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_active"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="阴影"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Bottom-Right Compact Animation Controls (shown only for animated 3D models) -->
+        <LinearLayout
+            android:id="@+id/animControlPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="5dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnAnimPlayPause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_active"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="⏸"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnAnimClip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_chip_idle"
+                android:maxWidth="130dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="4dp"
+                android:text="Anim"
+                android:textColor="#D9E8FF"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

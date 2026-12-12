@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_glass_card"
+    android:orientation="vertical"
+    android:padding="11dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Sketchfab &amp; 模型库"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnTokenToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip_idle"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="Token 未配置"
+            android:textColor="#7FD8FF"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_chip_idle"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="关闭"
+            android:textColor="#D9E8FF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Collapsible Token Configuration Panel -->
+    <LinearLayout
+        android:id="@+id/tokenPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_glass_pill"
+        android:orientation="vertical"
+        android:padding="9dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="在 sketchfab.com/settings/password 复制 Personal API Token（或 OAuth 令牌），一次保存即可直下免费模型："
+            android:textColor="#9DB2CE"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/editToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="#22000000"
+            android:hint="粘贴 API Token"
+            android:imeOptions="actionDone"
+            android:inputType="textNoSuggestions|textVisiblePassword"
+            android:padding="8dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6E829E"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnClearToken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_idle"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="清除"
+                android:textColor="#B8C8DF"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/btnVerifyToken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_chip_active"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="验证并保存"
+                android:textColor="#FFFFFF"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Mode Tabs + Animated Filter -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabExplore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip_active"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="探索 Sketchfab"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabLibrary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_chip_idle"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="本地模型库 (0)"
+            android:textColor="#B8C8DF"
+            android:textSize="12sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnFilterAnimated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip_idle"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="仅看 3D 动画"
+            android:textColor="#B8C8DF"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <!-- Search / Paste URL Bar -->
+    <LinearLayout
+        android:id="@+id/searchRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/editSearch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_pill"
+            android:hint="搜索关键词 或 粘贴 Sketchfab 链接"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#7B90AD"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/btnSearch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_chip_active"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="搜索"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Status / Loading Indicator -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ProgressBar
+            android:id="@+id/progressLoading"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="8dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="公开搜索免 Token，下载模型时需配置 Token"
+            android:textColor="#9DB2CE"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Models List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerModels"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:clipToPadding="false" />
+
+    <!-- Pagination Footer -->
+    <TextView
+        android:id="@+id/btnLoadMore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_chip_idle"
+        android:gravity="center"
+        android:paddingVertical="7dp"
+        android:text="加载更多模型"
+        android:textColor="#7FD8FF"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+</LinearLayout>

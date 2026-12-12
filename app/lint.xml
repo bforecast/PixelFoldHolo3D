@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="PermissionImpliesUnsupportedChromeOsHardware" severity="error" />
+    <issue id="MissingPermission" severity="error" />
+    <issue id="Recycle" severity="error" />
+    <issue id="CustomViewStyleable" severity="error" />
+</lint>

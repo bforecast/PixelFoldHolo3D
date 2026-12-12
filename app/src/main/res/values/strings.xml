@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FoldGram 3D</string>
+    <string name="setup_title">Set the stage</string>
+    <string name="setup_hint">Fold Pixel Fold to 90°–135°, flat on table, inner camera up top.</string>
+    <string name="setup_done">I\'m set up</string>
+    <string name="camera_permission_needed">Camera permission enables real-time eye tracking (drag touch fallback active).</string>
+</resources>

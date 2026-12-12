@@ -1,0 +1,27 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local machine config
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+hs_err_pid*
